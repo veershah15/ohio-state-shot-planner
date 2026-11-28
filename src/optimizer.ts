@@ -82,8 +82,13 @@ export function scorePlan(players: PlayerPlanInput[], allocations: Allocation[],
 // as shot quality falls. Shared player caps and fixed 2/3 counts are enforced.
 export function optimizeShots(players: PlayerPlanInput[], total: number, threes: number, decay: number): OptimizeResult {
   const allocations = players.map(p => ({ id: p.id, two: 0, three: 0, expected: 0 }))
-  if (!Number.isInteger(total) || !Number.isInteger(threes) || total < 0 || threes < 0 || threes > total || decay < 0)
-    return { feasible: false, allocations, expected: 0, allocated: 0, reason: 'Enter a valid shot total and three-point share.' }
+  if (!Number.isInteger(total) || !Number.isInteger(threes) || total < 0 || threes < 0 || threes > total || !Number.isFinite(decay) || decay < 0)
+    return { feasible: false, allocations, expected: 0, allocated: 0, reason: 'Enter valid whole-number shot totals and a nonnegative quality drop.' }
+  if (players.some(p =>
+    !Number.isFinite(p.twoRate) || !Number.isFinite(p.threeRate) || !Number.isFinite(p.matchup) ||
+    !Number.isInteger(p.maxTwo) || !Number.isInteger(p.maxThree) || !Number.isInteger(p.maxTotal) ||
+    p.maxTwo < 0 || p.maxThree < 0 || p.maxTotal < 0))
+    return { feasible: false, allocations, expected: 0, allocated: 0, reason: 'Enter valid player rates, matchup adjustments, and whole-number shot caps.' }
   const source = 0, twoNode = 1, threeNode = 2, sink = 3 + players.length * 3
   const graph: Edge[][] = Array.from({ length: sink + 1 }, () => [])
   function add(from: number, to: number, capacity: number, cost: number, player?: number, shot?: ShotType) {

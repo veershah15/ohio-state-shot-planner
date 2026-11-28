@@ -25,17 +25,23 @@ export default function GamePlan({ opponent, opponents, onOpponentChange }: {
     onOpponentChange(name)
     setRoster(previous => previous.map(player => ({ ...player, matchup: 0 })))
   }
+  function bounded(raw: string, min: number, max: number, integer = false): number | null {
+    if (raw.trim() === '') return null
+    const value = Number(raw)
+    if (!Number.isFinite(value) || (integer && !Number.isInteger(value))) return null
+    return Math.min(max, Math.max(min, value))
+  }
   const editNumber = (player: PlayerPlanInput, field: 'twoRate' | 'threeRate' | 'maxTotal' | 'maxTwo' | 'maxThree' | 'matchup', min: number, max: number) =>
     <input className="game-number" type="number" min={min} max={max} step={field === 'matchup' ? 1 : field.endsWith('Rate') ? 0.1 : 1}
       value={player[field]} aria-label={`${player.name} ${field}`}
-      onChange={event => change(player.id, field, Math.min(max, Math.max(min, Number(event.target.value))))} />
+      onChange={event => { const next = bounded(event.target.value, min, max, !field.endsWith('Rate')); if (next !== null) change(player.id, field, next) }} />
   return <section className="game-plan" aria-labelledby="game-plan-heading">
     <div className="game-plan-heading"><div><div className="eyebrow">FULL-GAME ALLOCATION <span>/ NEW MODEL</span></div><h2 id="game-plan-heading">An exact shot plan for the Buckeyes</h2><p>Set the shots available. The optimizer assigns every attempt to a player and shot type, subject to your availability, volume, and matchup assumptions.</p></div><span className="game-plan-badge">15 PLAYER ROSTER</span></div>
     <div className="game-controls">
       <label>OPPONENT<select value={opponent} onChange={event => choose(event.target.value)}>{opponents.map(item => <option key={item.name} value={item.name}>{item.name} · {item.date}</option>)}</select></label>
-      <label>TOTAL FIELD-GOAL ATTEMPTS<input type="number" min="1" max="100" value={total} onChange={event => { const next = Math.min(100, Math.max(1, Number(event.target.value))); setTotal(next); setThrees(current => Math.min(current, next)) }} /></label>
-      <label>THREE-POINT ATTEMPTS<input type="number" min="0" max={total} value={threes} onChange={event => setThrees(Math.min(total, Math.max(0, Number(event.target.value))))} /></label>
-      <label>QUALITY DROP PER EXTRA SHOT<input type="number" min="0" max="3" step="0.1" value={decay} onChange={event => setDecay(Math.min(3, Math.max(0, Number(event.target.value))))} /><small>Percentage points; model assumption</small></label>
+      <label>TOTAL FIELD-GOAL ATTEMPTS<input type="number" min="1" max="100" step="1" value={total} onChange={event => { const next = bounded(event.target.value, 1, 100, true); if (next === null) return; setTotal(next); setThrees(current => Math.min(current, next)) }} /></label>
+      <label>THREE-POINT ATTEMPTS<input type="number" min="0" max={total} step="1" value={threes} onChange={event => { const next = bounded(event.target.value, 0, total, true); if (next !== null) setThrees(next) }} /></label>
+      <label>QUALITY DROP PER EXTRA SHOT<input type="number" min="0" max="3" step="0.1" value={decay} onChange={event => { const next = bounded(event.target.value, 0, 3); if (next !== null) setDecay(next) }} /><small>Percentage points; model assumption</small></label>
     </div>
     <p className="game-explainer">The 60 attempts and 28 threes start from the <a href="https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2026-27" target="_blank" rel="noreferrer">official BYU opener table ↗</a>. They are editable game-plan assumptions. Opponent names do not apply hidden defensive ratings; set player matchup adjustments below.</p>
     {result.feasible ? <>

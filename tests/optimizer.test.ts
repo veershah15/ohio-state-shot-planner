@@ -33,6 +33,16 @@ test('infeasible caps are reported rather than inventing extra attempts', () => 
   assert.equal(result.allocated, 0)
 })
 
+test('invalid numeric model inputs cannot produce a plausible-looking plan', () => {
+  const badDecay = optimizeShots(initialRoster, 60, 28, Number.NaN)
+  assert.equal(badDecay.feasible, false)
+  assert.equal(badDecay.expected, 0)
+  const badRate = initialRoster.map(p => p.id === 'mobley' ? { ...p, threeRate: Number.NaN } : p)
+  assert.equal(optimizeShots(badRate, 60, 28, 0.8).feasible, false)
+  const fractionalCap = initialRoster.map(p => p.id === 'mobley' ? { ...p, maxTotal: 4.5 } : p)
+  assert.equal(optimizeShots(fractionalCap, 60, 28, 0.8).feasible, false)
+})
+
 test('opener comparison is unavailable when current availability or caps exclude its shots', () => {
   assert.equal(planFitsCaps(initialRoster, openerAllocation), true)
   const unavailable = initialRoster.map(p => p.id === 'mobley' ? { ...p, available: false } : p)
