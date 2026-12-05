@@ -3,6 +3,17 @@ import assert from 'node:assert/strict'
 import { initialRoster, openerAllocation, optimizeShots, planFitsCaps, type PlayerPlanInput } from '../src/optimizer.ts'
 import { easternDate, nextOpponentName } from '../src/schedule.ts'
 
+test('dated shooting defaults use the nine-game official totals while retaining BYU shot mix', () => {
+  const mobley = initialRoster.find(p => p.id === 'mobley')!
+  const bynum = initialRoster.find(p => p.id === 'bynum')!
+  const pippen = initialRoster.find(p => p.id === 'pippen')!
+  assert.deepEqual([mobley.twoRate, mobley.threeRate], [52.1, 41.4])
+  assert.deepEqual([bynum.twoRate, bynum.threeRate], [61.9, 30.8])
+  assert.deepEqual([pippen.twoRate, pippen.threeRate], [46.7, 44.1])
+  assert.equal(openerAllocation.reduce((sum, p) => sum + p.two + p.three, 0), 60)
+  assert.equal(openerAllocation.reduce((sum, p) => sum + p.three, 0), 28)
+})
+
 test('full-game plan assigns exactly the requested two and three attempts within every cap', () => {
   const result = optimizeShots(initialRoster, 60, 28, 0.8)
   assert.equal(result.feasible, true)

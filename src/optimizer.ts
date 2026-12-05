@@ -15,21 +15,21 @@ export type PlayerPlanInput = {
   matchup: number
 }
 
-type Opener = { twoMade: number; twoTaken: number; threeMade: number; threeTaken: number }
+type SeasonTotals = { fgMade: number; fgTaken: number; threeMade: number; threeTaken: number }
 const priorTwo = 0.50
 const priorThree = 0.34
 const estimate = (made: number, taken: number, prior: number, weight: number) =>
   Math.round(((made + prior * weight) / (taken + weight)) * 1000) / 10
-const newcomer = 'Editable model estimate · no prior OSU sample'
-const opener = 'One-game estimate, shrunk toward model prior'
+const newcomer = 'Illustrative prior · no 2026–27 field-goal sample'
+const season = '2026–27 through nine team games, shrunk toward prior'
 
-function fromOpener(id: string, name: string, number: string, stats: Opener, maxTotal: number, maxThree: number): PlayerPlanInput {
+function fromSeason(id: string, name: string, number: string, openerTwo: number, openerThree: number, stats: SeasonTotals, maxTotal: number, maxThree: number, available = true): PlayerPlanInput {
   return {
-    id, name, number, source: opener,
-    openerTwo: stats.twoTaken, openerThree: stats.threeTaken,
-    twoRate: estimate(stats.twoMade, stats.twoTaken, priorTwo, 30),
+    id, name, number, source: season,
+    openerTwo, openerThree,
+    twoRate: estimate(stats.fgMade - stats.threeMade, stats.fgTaken - stats.threeTaken, priorTwo, 30),
     threeRate: estimate(stats.threeMade, stats.threeTaken, priorThree, 20),
-    maxTwo: maxTotal, maxThree, maxTotal, available: true, matchup: 0,
+    maxTwo: maxTotal, maxThree, maxTotal, available, matchup: 0,
   }
 }
 function withoutOpener(id: string, name: string, number: string): PlayerPlanInput {
@@ -38,24 +38,26 @@ function withoutOpener(id: string, name: string, number: string): PlayerPlanInpu
     available: false, matchup: 0 }
 }
 
-// Roster and opener totals: official Ohio State pages, checked Nov 4, 2026.
-// The Nov 4, 2026 snapshot included one 2026-27 game. These are scenario inputs, not projections.
+// Opener shot mix: official BYU box score. Shooting totals: official 2026–27
+// cumulative table through Nebraska (nine games), checked Dec 5, 2026.
+// Mobley and Bynum also pool official 2025–26 season totals. Shot caps and
+// default availability remain editable scenario assumptions, not team reports.
 export const initialRoster: PlayerPlanInput[] = [
-  { id: 'mobley', name: 'John Mobley Jr.', number: '0', source: '2025–26 + BYU totals', openerTwo: 4, openerThree: 5, twoRate: 47.2, threeRate: 41.1, maxTwo: 15, maxThree: 15, maxTotal: 20, available: true, matchup: 0 },
-  { id: 'bynum', name: 'Amare Bynum', number: '1', source: '2025–26 + BYU totals', openerTwo: 5, openerThree: 5, twoRate: 62.1, threeRate: 32.3, maxTwo: 17, maxThree: 12, maxTotal: 20, available: true, matchup: 0 },
-  fromOpener('givens', 'Curtis Givens III', '2', { twoMade: 1, twoTaken: 1, threeMade: 0, threeTaken: 2 }, 11, 8),
-  fromOpener('williams', 'Jimmie Williams', '3', { twoMade: 0, twoTaken: 1, threeMade: 0, threeTaken: 6 }, 13, 11),
-  fromOpener('jelavic', 'Andrija Jelavic', '4', { twoMade: 5, twoTaken: 6, threeMade: 1, threeTaken: 2 }, 16, 9),
-  fromOpener('thompson', 'Anthony Thompson', '6', { twoMade: 0, twoTaken: 1, threeMade: 0, threeTaken: 4 }, 12, 9),
-  fromOpener('njegovan', 'Ivan Njegovan', '7', { twoMade: 2, twoTaken: 2, threeMade: 0, threeTaken: 0 }, 8, 2),
+  { id: 'mobley', name: 'John Mobley Jr.', number: '0', source: '2025–26 + nine 2026–27 games', openerTwo: 4, openerThree: 5, twoRate: 52.1, threeRate: 41.4, maxTwo: 15, maxThree: 15, maxTotal: 20, available: true, matchup: 0 },
+  { id: 'bynum', name: 'Amare Bynum', number: '1', source: '2025–26 + nine 2026–27 games', openerTwo: 5, openerThree: 5, twoRate: 61.9, threeRate: 30.8, maxTwo: 17, maxThree: 12, maxTotal: 20, available: true, matchup: 0 },
+  fromSeason('givens', 'Curtis Givens III', '2', 1, 2, { fgMade: 6, fgTaken: 16, threeMade: 2, threeTaken: 8 }, 11, 8),
+  fromSeason('williams', 'Jimmie Williams', '3', 1, 6, { fgMade: 26, fgTaken: 67, threeMade: 10, threeTaken: 39 }, 13, 11),
+  fromSeason('jelavic', 'Andrija Jelavic', '4', 6, 2, { fgMade: 36, fgTaken: 68, threeMade: 2, threeTaken: 14 }, 16, 9),
+  fromSeason('thompson', 'Anthony Thompson', '6', 1, 4, { fgMade: 18, fgTaken: 53, threeMade: 10, threeTaken: 35 }, 12, 9),
+  fromSeason('njegovan', 'Ivan Njegovan', '7', 2, 0, { fgMade: 6, fgTaken: 9, threeMade: 0, threeTaken: 0 }, 8, 2),
   withoutOpener('herro', 'Myles Herro', '8'),
   withoutOpener('alex-smith', 'Alex Smith', '9'),
-  fromOpener('pippen', 'Justin Pippen', '10', { twoMade: 2, twoTaken: 5, threeMade: 2, threeTaken: 3 }, 16, 11),
-  fromOpener('lj-smith', 'LJ Smith', '14', { twoMade: 0, twoTaken: 2, threeMade: 1, threeTaken: 1 }, 10, 7),
-  fromOpener('ojianwuna', 'Josh Ojianwuna', '17', { twoMade: 2, twoTaken: 4, threeMade: 0, threeTaken: 0 }, 11, 2),
-  fromOpener('aaliya', 'Lee Aaliya', '23', { twoMade: 1, twoTaken: 1, threeMade: 0, threeTaken: 0 }, 8, 3),
-  withoutOpener('nash', 'Braylen Nash', '55'),
-  withoutOpener('lazarevic', 'Vuk Lazarevic', '88'),
+  fromSeason('pippen', 'Justin Pippen', '10', 5, 3, { fgMade: 34, fgTaken: 73, threeMade: 21, threeTaken: 43 }, 16, 11),
+  fromSeason('lj-smith', 'LJ Smith', '14', 2, 1, { fgMade: 13, fgTaken: 36, threeMade: 7, threeTaken: 24 }, 10, 7),
+  fromSeason('ojianwuna', 'Josh Ojianwuna', '17', 4, 0, { fgMade: 6, fgTaken: 11, threeMade: 0, threeTaken: 0 }, 11, 2),
+  fromSeason('aaliya', 'Lee Aaliya', '23', 1, 0, { fgMade: 3, fgTaken: 5, threeMade: 0, threeTaken: 1 }, 8, 3),
+  fromSeason('nash', 'Braylen Nash', '55', 0, 0, { fgMade: 1, fgTaken: 2, threeMade: 0, threeTaken: 0 }, 10, 6, false),
+  fromSeason('lazarevic', 'Vuk Lazarevic', '88', 0, 0, { fgMade: 1, fgTaken: 1, threeMade: 0, threeTaken: 0 }, 10, 6, false),
 ]
 
 export type Allocation = { id: string; two: number; three: number; expected: number }

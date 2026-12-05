@@ -1,4 +1,4 @@
-// Upcoming choices from Ohio State's official 2026–27 schedule, checked Nov 21, 2026.
+// Upcoming choices from Ohio State's official 2026–27 schedule, checked Dec 5, 2026.
 // These dates label scenarios; they do not supply opponent defensive ratings.
 export const opponents = [
   { name: 'Vanderbilt', date: 'Nov 24', dateIso: '2026-11-24', note: 'Scheduled home game' },
