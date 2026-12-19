@@ -17,7 +17,7 @@ Open the localhost URL shown by Vite. Use `npm run build`, `npm run lint`, and `
 
 The default scenario starts with the **60 field-goal attempts and 28 threes** in Ohio State's [November 2 BYU opener statistics](https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2026-27). Select an opponent, set the game shot totals, edit player availability, shooting rates, matchup adjustments, and per-player shot caps. The optimizer returns exact integer counts of twos, threes, and total shots for every roster player. It reports when the caps cannot accommodate the requested total.
 
-Download a feasible plan as CSV to review every allocation alongside the model inputs, the dated shooting snapshot, and the field-goal-points caveat. This export stays on your device.
+Download a feasible plan as CSV to review every allocation alongside the model inputs, the dated shooting snapshot, links to the official 2026–27 and (for pooled Mobley/Bynum rates) 2025–26 totals, and the field-goal-points caveat. This export stays on your device.
 
 The algorithm maximizes **expected field-goal points under the entered assumptions**, not actual win probability. It uses a min-cost flow model with one unit for each possible shot, fixed team totals for twos and threes, player-specific shot-type caps, a shared per-player total cap, and an editable make-rate decline for each extra attempt of the same type (0.8 percentage points by default). The page explains the currently selected decline, including when it is set to zero. This decline models harder marginal shots; it is an assumption, not a measured Ohio State effect. A player without a BYU appearance starts unavailable until the user enables them. Alex Smith is therefore present but off by default.
 

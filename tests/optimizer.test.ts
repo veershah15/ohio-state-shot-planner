@@ -9,7 +9,8 @@ test('CSV export preserves the full scenario and labels modeled points', () => {
   const csv = planCsv('Example opponent', initialRoster, result, 60, 28, 0.8)
   const lines = csv.trimEnd().split('\r\n')
   assert.equal(lines.length, initialRoster.length + 2)
-  assert.ok(lines[0].includes('"Shooting source URL"'))
+  assert.ok(lines[0].includes('"2026–27 source URL"'))
+  assert.ok(lines[0].includes('"2025–26 source URL (if pooled)"'))
   assert.ok(lines[1].includes('"Official Ohio State totals through Dec 2, checked Dec 5, 2026"'))
   assert.ok(lines[1].includes('"Example opponent"'))
   assert.ok(lines[1].includes('"0.8"'))
@@ -17,7 +18,10 @@ test('CSV export preserves the full scenario and labels modeled points', () => {
   assert.ok(lines.at(-1)?.includes('"TEAM TOTAL"'))
   assert.ok(lines.at(-1)?.includes('"32","28"'))
   assert.ok(lines.at(-1)?.includes('"Scenario expected field-goal points, not win probability"'))
-  assert.ok(lines.every(line => (line.match(/","/g) ?? []).length === 18))
+  assert.ok(lines[1].includes('"https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2025-26"'))
+  assert.ok(lines[2].includes('"https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2025-26"'))
+  assert.ok(lines[3].includes('"2026–27 through nine team games, shrunk toward prior","","Yes"'))
+  assert.ok(lines.every(line => (line.match(/","/g) ?? []).length === 19))
 })
 
 test('dated shooting defaults use the nine-game official totals while retaining BYU shot mix', () => {
