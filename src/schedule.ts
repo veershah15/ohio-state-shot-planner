@@ -1,4 +1,4 @@
-// Upcoming choices from Ohio State's official 2026–27 schedule, checked Dec 5, 2026.
+// Matchup choices from Ohio State's official 2026–27 schedule, checked Dec 26, 2026.
 // These dates label scenarios; they do not supply opponent defensive ratings.
 export const opponents = [
   { name: 'Vanderbilt', date: 'Nov 24', dateIso: '2026-11-24', note: 'Scheduled home game' },
@@ -10,6 +10,12 @@ export const opponents = [
   { name: 'Kansas', date: 'Dec 19', dateIso: '2026-12-19', note: 'CBS Sports Classic' },
   { name: 'Mississippi Valley State', date: 'Dec 22', dateIso: '2026-12-22', note: 'Scheduled home game' },
   { name: 'Oregon', date: 'Dec 30', dateIso: '2026-12-30', note: 'Scheduled home game' },
+  { name: 'Iowa', date: 'Jan 2', dateIso: '2027-01-02', note: 'Scheduled away game' },
+  { name: 'Northwestern', date: 'Jan 6', dateIso: '2027-01-06', note: 'Scheduled home game' },
+  { name: 'Illinois', date: 'Jan 9', dateIso: '2027-01-09', note: 'Scheduled away game' },
+  { name: 'Purdue', date: 'Jan 12', dateIso: '2027-01-12', note: 'Scheduled away game' },
+  { name: 'Penn State', date: 'Jan 17', dateIso: '2027-01-17', note: 'Scheduled home game' },
+  { name: 'Michigan State', date: 'Jan 23', dateIso: '2027-01-23', note: 'Scheduled home game' },
   { name: 'BYU', date: 'Nov 2', dateIso: '2026-11-02', note: 'Opener: Ohio State lost 83–94' },
 ]
 

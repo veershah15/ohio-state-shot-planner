@@ -2,7 +2,7 @@
 
 An independent, interactive shot-allocation scenario tool for Ohio State men's basketball. The full-game optimizer assigns an exact number of two- and three-point attempts to each player on the current 15-man roster. A second lab compares two Buckeyes over 12 attempts in a selected court area.
 
-**Status:** interactive MVP. Shooting inputs are a **December 5, 2026 snapshot** of Ohio State's first nine 2026–27 games, through the December 2 Nebraska game. Opponent schedule choices were checked **December 5, 2026**. The default advances to the next listed game by Eastern date; once the dated list ends, it returns to the BYU example. This is an exploration aid, not a prediction or an official Ohio State product.
+**Status:** interactive MVP. Shooting inputs are a **December 5, 2026 snapshot** of Ohio State's first nine 2026–27 games, through the December 2 Nebraska game. Opponent schedule choices through January 23 were checked **December 26, 2026**. The default advances to the next listed game by Eastern date; once the dated list ends, it returns to the BYU example. This is an exploration aid, not a prediction or an official Ohio State product.
 
 ## Run
 
@@ -36,7 +36,7 @@ The model excludes defensive scoring, free throws, turnovers, rebounds, playing 
 | Bynum, nine 2026–27 games | 48/91 FG, 9/29 3PT | [Ohio State 2026–27 cumulative stats](https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2026-27) | Dec 5, 2026 |
 | Other players' nine-game totals | FGM, FGA, 3PTM, and 3PTA encoded in `src/optimizer.ts` | [Ohio State 2026–27 cumulative stats](https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2026-27) | Dec 5, 2026 |
 | BYU opener shot mix | 60 FGA, 28 3PTA; per-player attempts retained for baseline | [Ohio State 2026–27 cumulative stats](https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2026-27) | Nov 4, 2026 |
-| Schedule choices | Vanderbilt through Oregon, plus the BYU opener | [Ohio State 2026–27 schedule](https://ohiostatebuckeyes.com/sports/mens-basketball/schedule) | Dec 5, 2026 |
+| Schedule choices | Vanderbilt through Michigan State on January 23, plus the BYU opener | [Ohio State 2026–27 schedule](https://ohiostatebuckeyes.com/sports/mens-basketball/schedule) | Dec 26, 2026 |
 
 For Mobley and Bynum, the app pools 2025–26 totals and the first nine games of 2026–27. Three-point rate is combined 3PTM / 3PTA. Two-point rate is (combined FGM − combined 3PTM) / (combined FGA − combined 3PTA):
 

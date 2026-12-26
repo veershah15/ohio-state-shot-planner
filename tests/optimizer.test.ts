@@ -86,6 +86,9 @@ test('opener comparison is unavailable when current availability or caps exclude
 test('default opponent advances to the next scheduled game in Eastern time', () => {
   assert.equal(nextOpponentName('2026-11-21'), 'Vanderbilt')
   assert.equal(nextOpponentName('2026-11-25'), 'Lipscomb')
-  assert.equal(nextOpponentName('2026-12-31'), 'BYU')
+  assert.equal(nextOpponentName('2026-12-31'), 'Iowa')
+  assert.equal(nextOpponentName('2027-01-07'), 'Illinois')
+  assert.equal(nextOpponentName('2027-01-18'), 'Michigan State')
+  assert.equal(nextOpponentName('2027-01-24'), 'BYU')
   assert.equal(easternDate(new Date('2026-11-25T02:00:00Z')), '2026-11-24')
 })
