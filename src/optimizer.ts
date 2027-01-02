@@ -21,7 +21,7 @@ const priorThree = 0.34
 const estimate = (made: number, taken: number, prior: number, weight: number) =>
   Math.round(((made + prior * weight) / (taken + weight)) * 1000) / 10
 const newcomer = 'Illustrative prior · no 2026–27 field-goal sample'
-const season = '2026–27 through nine team games, shrunk toward prior'
+const season = '2026–27 through fifteen team games, shrunk toward prior'
 
 function fromSeason(id: string, name: string, number: string, openerTwo: number, openerThree: number, stats: SeasonTotals, maxTotal: number, maxThree: number, available = true): PlayerPlanInput {
   return {
@@ -39,23 +39,23 @@ function withoutOpener(id: string, name: string, number: string): PlayerPlanInpu
 }
 
 // Opener shot mix: official BYU box score. Shooting totals: official 2026–27
-// cumulative table through Nebraska (nine games), checked Dec 5, 2026.
+// cumulative table through Oregon (fifteen games), checked Jan 2, 2027.
 // Mobley and Bynum also pool official 2025–26 season totals. Shot caps and
 // default availability remain editable scenario assumptions, not team reports.
 export const initialRoster: PlayerPlanInput[] = [
-  { id: 'mobley', name: 'John Mobley Jr.', number: '0', source: '2025–26 + nine 2026–27 games', openerTwo: 4, openerThree: 5, twoRate: 52.1, threeRate: 41.4, maxTwo: 15, maxThree: 15, maxTotal: 20, available: true, matchup: 0 },
-  { id: 'bynum', name: 'Amare Bynum', number: '1', source: '2025–26 + nine 2026–27 games', openerTwo: 5, openerThree: 5, twoRate: 61.9, threeRate: 30.8, maxTwo: 17, maxThree: 12, maxTotal: 20, available: true, matchup: 0 },
-  fromSeason('givens', 'Curtis Givens III', '2', 1, 2, { fgMade: 6, fgTaken: 16, threeMade: 2, threeTaken: 8 }, 11, 8),
-  fromSeason('williams', 'Jimmie Williams', '3', 1, 6, { fgMade: 26, fgTaken: 67, threeMade: 10, threeTaken: 39 }, 13, 11),
-  fromSeason('jelavic', 'Andrija Jelavic', '4', 6, 2, { fgMade: 36, fgTaken: 68, threeMade: 2, threeTaken: 14 }, 16, 9),
-  fromSeason('thompson', 'Anthony Thompson', '6', 1, 4, { fgMade: 18, fgTaken: 53, threeMade: 10, threeTaken: 35 }, 12, 9),
-  fromSeason('njegovan', 'Ivan Njegovan', '7', 2, 0, { fgMade: 6, fgTaken: 9, threeMade: 0, threeTaken: 0 }, 8, 2),
+  { id: 'mobley', name: 'John Mobley Jr.', number: '0', source: '2025–26 + fifteen 2026–27 games', openerTwo: 4, openerThree: 5, twoRate: 52.9, threeRate: 42.4, maxTwo: 15, maxThree: 15, maxTotal: 20, available: true, matchup: 0 },
+  { id: 'bynum', name: 'Amare Bynum', number: '1', source: '2025–26 + fifteen 2026–27 games', openerTwo: 5, openerThree: 5, twoRate: 64.9, threeRate: 29.8, maxTwo: 17, maxThree: 12, maxTotal: 20, available: true, matchup: 0 },
+  fromSeason('givens', 'Curtis Givens III', '2', 1, 2, { fgMade: 9, fgTaken: 29, threeMade: 3, threeTaken: 15 }, 11, 8),
+  fromSeason('williams', 'Jimmie Williams', '3', 1, 6, { fgMade: 37, fgTaken: 94, threeMade: 11, threeTaken: 53 }, 13, 11),
+  fromSeason('jelavic', 'Andrija Jelavic', '4', 6, 2, { fgMade: 64, fgTaken: 108, threeMade: 3, threeTaken: 22 }, 16, 9),
+  fromSeason('thompson', 'Anthony Thompson', '6', 1, 4, { fgMade: 33, fgTaken: 81, threeMade: 15, threeTaken: 50 }, 12, 9),
+  fromSeason('njegovan', 'Ivan Njegovan', '7', 2, 0, { fgMade: 8, fgTaken: 15, threeMade: 0, threeTaken: 0 }, 8, 2),
   withoutOpener('herro', 'Myles Herro', '8'),
-  withoutOpener('alex-smith', 'Alex Smith', '9'),
-  fromSeason('pippen', 'Justin Pippen', '10', 5, 3, { fgMade: 34, fgTaken: 73, threeMade: 21, threeTaken: 43 }, 16, 11),
-  fromSeason('lj-smith', 'LJ Smith', '14', 2, 1, { fgMade: 13, fgTaken: 36, threeMade: 7, threeTaken: 24 }, 10, 7),
+  { ...fromSeason('alex-smith', 'Alex Smith', '9', 0, 0, { fgMade: 0, fgTaken: 1, threeMade: 0, threeTaken: 1 }, 10, 6, false), source: 'One 2026–27 three-point attempt; prior-led estimate' },
+  fromSeason('pippen', 'Justin Pippen', '10', 5, 3, { fgMade: 48, fgTaken: 114, threeMade: 23, threeTaken: 59 }, 16, 11),
+  fromSeason('lj-smith', 'LJ Smith', '14', 2, 1, { fgMade: 20, fgTaken: 54, threeMade: 10, threeTaken: 36 }, 10, 7),
   fromSeason('ojianwuna', 'Josh Ojianwuna', '17', 4, 0, { fgMade: 6, fgTaken: 11, threeMade: 0, threeTaken: 0 }, 11, 2),
-  fromSeason('aaliya', 'Lee Aaliya', '23', 1, 0, { fgMade: 3, fgTaken: 5, threeMade: 0, threeTaken: 1 }, 8, 3),
+  fromSeason('aaliya', 'Lee Aaliya', '23', 1, 0, { fgMade: 19, fgTaken: 23, threeMade: 0, threeTaken: 1 }, 8, 3),
   fromSeason('nash', 'Braylen Nash', '55', 0, 0, { fgMade: 1, fgTaken: 2, threeMade: 0, threeTaken: 0 }, 10, 6, false),
   fromSeason('lazarevic', 'Vuk Lazarevic', '88', 0, 0, { fgMade: 1, fgTaken: 1, threeMade: 0, threeTaken: 0 }, 10, 6, false),
 ]

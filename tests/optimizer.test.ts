@@ -11,7 +11,7 @@ test('CSV export preserves the full scenario and labels modeled points', () => {
   assert.equal(lines.length, initialRoster.length + 2)
   assert.ok(lines[0].includes('"2026–27 source URL"'))
   assert.ok(lines[0].includes('"2025–26 source URL (if pooled)"'))
-  assert.ok(lines[1].includes('"Official Ohio State totals through Dec 2, checked Dec 5, 2026"'))
+  assert.ok(lines[1].includes('"Official Ohio State totals through Dec 30, checked Jan 2, 2027"'))
   assert.ok(lines[1].includes('"Example opponent"'))
   assert.ok(lines[1].includes('"0.8"'))
   assert.ok(lines[1].includes('"John Mobley Jr."'))
@@ -20,17 +20,20 @@ test('CSV export preserves the full scenario and labels modeled points', () => {
   assert.ok(lines.at(-1)?.includes('"Scenario expected field-goal points, not win probability"'))
   assert.ok(lines[1].includes('"https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2025-26"'))
   assert.ok(lines[2].includes('"https://ohiostatebuckeyes.com/sports/mens-basketball/stats/2025-26"'))
-  assert.ok(lines[3].includes('"2026–27 through nine team games, shrunk toward prior","","Yes"'))
+  assert.ok(lines[3].includes('"2026–27 through fifteen team games, shrunk toward prior","","Yes"'))
   assert.ok(lines.every(line => (line.match(/","/g) ?? []).length === 19))
 })
 
-test('dated shooting defaults use the nine-game official totals while retaining BYU shot mix', () => {
+test('dated shooting defaults use the fifteen-game official totals while retaining BYU shot mix', () => {
   const mobley = initialRoster.find(p => p.id === 'mobley')!
   const bynum = initialRoster.find(p => p.id === 'bynum')!
   const pippen = initialRoster.find(p => p.id === 'pippen')!
-  assert.deepEqual([mobley.twoRate, mobley.threeRate], [52.1, 41.4])
-  assert.deepEqual([bynum.twoRate, bynum.threeRate], [61.9, 30.8])
-  assert.deepEqual([pippen.twoRate, pippen.threeRate], [46.7, 44.1])
+  const smith = initialRoster.find(p => p.id === 'alex-smith')!
+  assert.deepEqual([mobley.twoRate, mobley.threeRate], [52.9, 42.4])
+  assert.deepEqual([bynum.twoRate, bynum.threeRate], [64.9, 29.8])
+  assert.deepEqual([pippen.twoRate, pippen.threeRate], [47.1, 37.7])
+  assert.deepEqual([smith.twoRate, smith.threeRate, smith.available], [50, 32.4, false])
+  assert.match(smith.source, /One 2026–27 three-point attempt/)
   assert.equal(openerAllocation.reduce((sum, p) => sum + p.two + p.three, 0), 60)
   assert.equal(openerAllocation.reduce((sum, p) => sum + p.three, 0), 28)
 })
